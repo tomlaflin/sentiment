@@ -1,15 +1,48 @@
 <div class="sentiment">
     <h3>{{title}} Result</h3>
+    <h4 class="chosen-swing-text">Chosen Swing: 
+        {{#if swingAttribute}}
+        {{> "systems/sentiment/templates/partials/swing.html"
+            attribute=swingAttribute
+            value=swingValue
+            }}
+        {{else}}
+        None
+        {{/if}}
+    </h4>
     <div class="dice-roll">
         <div class="dice-result">
             <h4 class="dice-total">{{total}}</h4>
         </div>
     </div>
-    <h4 class="chosen-swing-text">Chosen Swing: 
-        {{#if swingAttribute}}
-        <span class="swing" style="background-color:{{attributeBackgroundColor swingAttribute}}">{{swingValue}}</span>
+
+    {{#if (eq rollTrigger.type "rollToDo")}}
+    <h4 class="centered-text roll-vs">VS {{rollTrigger.origin.name}}'s {{rollTrigger.title}}
+        {{> "systems/sentiment/templates/partials/swing.html"
+            attribute=rollTrigger.attribute
+            value=rollTrigger.toHit
+            }}</h4>
+    <h4 class="centered-text roll-{{#if success}}success{{else}}failure{{/if}}">
+        {{#if success}}
+        Success!
         {{else}}
-        None
+        Failure...
         {{/if}}
     </h4>
+
+    <div class="response-buttons">
+        <button data-action="take-damage-menu" data-value="damage:{{rollTrigger.effect}}">
+            Take Damage
+        </button>
+        <button data-action="take-damage-menu" data-value="heal:{{rollTrigger.effect}}">
+            Heal
+        </button>
+    </div>
+    {{else if (eq rollTrigger.type "wound")}}
+        <div class="flex-row">
+            <button data-action="take-wound">
+                Take a Wound!
+            </button>
+        </div>
+    {{/if}}
 </div>
