@@ -40,6 +40,11 @@
 	margin-right: 10px;
 }
 
+.sentiment .sheet-header .gift-type {
+	min-width: 25%;
+	max-width: fit-content;
+}
+
 .sentiment .sheet-header .header-fields {
 	flex: 1;
 }
@@ -99,6 +104,11 @@
 .sentiment .sheet-body .description,
 .sentiment .editor,
 .sentiment .editor-content {
+	min-height: 2.5em;
+}
+
+.sentiment .sheet-body .description:has(.editor-container),
+.sentiment .editor:has(.editor-container) {
 	height: 100%;
 }
 
@@ -131,6 +141,67 @@
 	overflow-y: auto;
 }
 
+.sentiment.sheet.gift .sheet-body {
+	overflow-y: auto;
+}
+
+.sentiment.sheet.gift .ability {
+	padding: 2px;
+}
+
+.sentiment.sheet.gift .ability.locked,
+.sentiment.sheet.gift .ability.on-cooldown {
+	opacity: 0.6;
+	/* background-color: #0004; */
+}
+
+.sentiment.sheet.gift .ability-basics {
+	display: flex;
+	align-items: baseline;
+}
+
+.sentiment.sheet.gift .ability-name {
+	font-size: 1.3em;
+	font-weight: bold;
+}
+
+.sentiment.sheet.gift .ability-level {
+	margin-right: 0.5ch;
+}
+
+.sentiment.sheet.gift .ability .ability-cooldown {
+	display: flex;
+	margin-left: 1ch;
+}
+.sentiment.sheet.gift .ability .ability-cooldown .fa-hourglass {
+	align-self: center;
+	font-size: 1em;
+	margin-left: 3px;
+}
+@keyframes rotateHourglass {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(180deg); }
+  50%  { transform: rotate(180deg); }
+  75%  { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }
+}
+.sentiment.sheet.gift .ability.on-cooldown .ability-cooldown .fa-hourglass{
+	animation: rotateHourglass 8s ease-in-out infinite;
+}
+
+.sentiment.sheet.gift .ability-resource {
+	margin-left: 1ch;
+}
+
+.sentiment.sheet.gift .ability-description {
+	font-size: 0.9em;
+	line-height: 135%;
+}
+
+.sentiment.sheet.gift .ability-controls {
+	flex: unset;
+}
+
 .sentiment .list .list-item {
 	min-height: 30px;
 	line-height: 24px;
@@ -149,6 +220,46 @@
 .sentiment .attribute-name-column,
 .sentiment .attribute-controls-column {
 	flex-grow: 2;
+}
+
+.sentiment .ability-header {
+	display: flex;
+	flex-direction: column;
+	flex: unset !important;
+	gap: 5px;
+}
+
+.sentiment .ability-level {
+	justify-items: center;
+	display: flex;
+	gap: 5px;
+	align-items: baseline;
+}
+.sentiment .ability-level .header-fields {
+	width: 3em;
+  text-align: center;
+}
+
+.sentiment .ability-options {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 20px;
+}
+
+.sentiment .ability-options .option-name {
+	flex: 4;
+}
+.sentiment .ability-options .option-fields {
+	flex: 6;
+}
+
+/* .sentiment .ability-options input[name="system.resource.name"] {
+	width: 15em;
+} */
+
+.sentiment.giftAbility .editor-container {
+	height: 255px;
 }
 
 .sentiment .attribute-color-column,
